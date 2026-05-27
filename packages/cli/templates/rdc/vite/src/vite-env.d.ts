@@ -5,8 +5,8 @@ declare module '@waimai/waimai-qa-aie-utils' {
 
   export interface ICreateAxiosOptions extends AxiosRequestConfig {
     authBaseURL?: string;
-    transform?: any;
-    requestOptions?: any;
+    transform?: unknown;
+    requestOptions?: unknown;
   }
 
   export class AxiosHttp {
