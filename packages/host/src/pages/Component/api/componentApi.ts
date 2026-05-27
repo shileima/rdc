@@ -1,4 +1,5 @@
 import { getEnvFromUrl, getApiBaseUrl } from '../../../utils'
+import { logger } from '../../../utils/logger'
 import type { 
   ApiResponse, 
   ComponentVersions, 
@@ -31,7 +32,7 @@ const getMisIdFromLocalStorage = (): string => {
     const userInfo = JSON.parse(userInfoStr)
     return userInfo?.sso_account || ''
   } catch (error) {
-    console.error('获取 userInfo 失败:', error)
+    logger.error('获取 userInfo 失败:', error)
     return ''
   }
 }
@@ -46,7 +47,7 @@ export const fetchUserInfo = async (): Promise<UserInfo | null> => {
     const userData: UserInfo = await response.json()
     return userData
   } catch (error) {
-    console.error('获取用户信息失败:', error)
+    logger.error('获取用户信息失败:', error)
     return null
   }
 }
@@ -65,7 +66,7 @@ export const fetchComponents = async (): Promise<Record<string, ComponentVersion
     }
     return {}
   } catch (error) {
-    console.error('获取数据失败:', error)
+    logger.error('获取数据失败:', error)
     return {}
   }
 }
@@ -109,7 +110,7 @@ export const saveComponentVersions = async (
       code: result.code
     }
   } catch (error) {
-    console.error('保存版本失败:', error)
+    logger.error('保存版本失败:', error)
     return {
       success: false,
       message: '保存版本失败，请重试'
@@ -157,7 +158,7 @@ export const deleteComponent = async (
       code: result.code
     }
   } catch (error) {
-    console.error('删除组件失败:', error)
+    logger.error('删除组件失败:', error)
     return {
       success: false,
       message: '删除组件失败，请重试'
@@ -182,7 +183,7 @@ export const fetchRdcInfo = async (rdcName: string): Promise<RdcInfo | null> => 
     }
     return null
   } catch (error) {
-    console.error('获取权限信息失败:', error)
+    logger.error('获取权限信息失败:', error)
     return null
   }
 }
@@ -218,7 +219,7 @@ export const saveRdcInfo = async (
       code: saveResult.code
     }
   } catch (error) {
-    console.error('保存权限失败:', error)
+    logger.error('保存权限失败:', error)
     return {
       success: false,
       message: '保存权限失败，请重试'
@@ -244,7 +245,7 @@ export const searchMiscUsers = async (search: string): Promise<MiscUser[]> => {
     }
     return []
   } catch (error) {
-    console.error('搜索用户失败:', error)
+    logger.error('搜索用户失败:', error)
     return []
   }
 }
@@ -257,7 +258,7 @@ export const fetchUserByAccount = async (account: string): Promise<MiscUser | nu
     const users = await searchMiscUsers(account)
     return users.length > 0 ? users[0] : null
   } catch (error) {
-    console.error(`获取用户 ${account} 信息失败:`, error)
+    logger.error(`获取用户 ${account} 信息失败:`, error)
     return null
   }
 }
