@@ -6,7 +6,7 @@ import App from './App';
 import './index.css';
 
 // 保存主应用传递的全局状态管理对象
-let globalStateActions: { onGlobalStateChange: any; setGlobalState: any } | null = null;
+let globalStateActions: Pick<QiankunProps, 'onGlobalStateChange' | 'setGlobalState'> | null = null;
 
 function render(props: QiankunProps) {
   const { container } = props;
@@ -55,7 +55,7 @@ renderWithQiankun({
 });
 
 // 子应用可以通过调用该函数更新全局状态
-export function updateGlobalState(newState: Record<string, any>) {
+export function updateGlobalState(newState: Record<string, unknown>) {
   if (globalStateActions) {
     globalStateActions.setGlobalState(newState);
   }
